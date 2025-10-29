@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: ottdb
+      MYSQL_USER: ottuser
+      MYSQL_PASSWORD: ottpass
+    ports:
+      - "3308:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+volumes:
+  db-data:
